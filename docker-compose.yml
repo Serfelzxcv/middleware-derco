@@ -1,0 +1,36 @@
+services:
+  roberts_lead_middleware_app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: roberts_lead_middleware_app
+    restart: unless-stopped
+    working_dir: /var/www/html
+    volumes:
+      - ./:/var/www/html
+      - /var/www/html/vendor
+    networks:
+      - roberts_lead_middleware_network
+      - gr_network
+
+  roberts_lead_middleware_nginx:
+    image: nginx:1.27-alpine
+    container_name: roberts_lead_middleware_nginx
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8087:80"
+    volumes:
+      - ./:/var/www/html
+      - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf
+    depends_on:
+      - roberts_lead_middleware_app
+    networks:
+      - roberts_lead_middleware_network
+      - gr_network
+
+networks:
+  roberts_lead_middleware_network:
+    driver: bridge
+  gr_network:
+    external: true
+    name: gruporobertspe_gr_network

@@ -1,0 +1,13 @@
+.git
+.github
+node_modules
+vendor
+storage/logs/*.log
+.env
+.env.*
+Dockerfile
+docker-compose.override.yml
+bootstrap/cache/*.php
+storage/framework/cache/*
+storage/framework/sessions/*
+storage/framework/views/*
